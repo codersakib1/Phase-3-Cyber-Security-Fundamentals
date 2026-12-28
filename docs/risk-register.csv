@@ -1,0 +1,13 @@
+Risk ID,Asset,Threat,Inherent Risk,Control,Residual Risk,Owner,Status
+R-01,Customer accounts,T-01: Account takeover by credential stuffing,20 (Critical),"Mandatory MFA; breached-password checks; rate limits; step-up MFA for payouts",8 (Medium),Head of Identity,In Progress
+R-02,Payment status and ledger,T-02: Forged payment processor webhook,8 (Medium),"Signature verification; 5-minute time window; duplicate event rejection",4 (Low),Payments Engineering Lead,Mitigated
+R-03,Payout instructions,T-03: Payout destination or amount changed through the API,15 (High),"Field allow-list; second approver; approval bound to payout details; 24-hour hold on new destinations",5 (Medium),Payments Engineering Lead,In Progress
+R-04,Build pipeline and production code,T-04: Malicious code introduced through the supply chain,15 (High),"Pinned dependencies; peer review; OIDC deployment credentials; signed images",10 (High),Head of Platform Engineering,In Progress
+R-05,Payout authorization records,T-05: Customer disputes authorizing a payout,9 (Medium),"Detailed audit events; separate creation and approval records; confirmation notices",4 (Low),Head of Payment Operations,Mitigated
+R-06,Audit logs,T-06: Privileged insider alters or deletes audit logs,10 (High),"Separate log account; S3 Object Lock; CloudTrail guardrail; independent alerts",5 (Medium),Security Operations Manager,In Progress
+R-07,Tenant financial records,T-07: Cross-tenant data access through a missing ownership check,20 (Critical),"Central authorization; PostgreSQL row-level security; cross-tenant tests in CI",10 (High),VP Engineering,In Progress
+R-08,Identity (KYC) documents,T-08: Identity documents exposed from storage,15 (High),"S3 Block Public Access; 5-minute links; dedicated KMS key; retention-based deletion",5 (Medium),Data Protection Lead,Mitigated
+R-09,API availability,T-09: API exhausted by request floods or expensive queries,12 (High),"WAF rate rules; tenant quotas; query timeouts; queued exports",6 (Medium),Site Reliability Lead,Mitigated
+R-10,Database and backups,T-10: Database and backups destroyed or encrypted,10 (High),"Separate-account locked backups; deletion protection; quarterly restore tests",6 (Medium),Site Reliability Lead,Open
+R-11,Staff console and customer accounts,T-11: Support access misused to act as a customer,12 (High),"Read-only masked sessions; ticket required; 30-minute limit; weekly access review",6 (Medium),Head of Customer Support,Open
+R-12,Cloud workload credentials,T-12: Webhook feature abused to steal cloud credentials (SSRF),15 (High),"Isolated webhook service; egress proxy; internal address blocking; no redirects",6 (Medium),Head of Platform Engineering,Open
